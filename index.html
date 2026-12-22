@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Cataclismo</title>
+<meta name="description" content="Duelos de puro espectáculo: elige tu trío, marca el ritmo y desata la definitiva.">
+<meta name="theme-color" content="#14110f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cataclismo">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<canvas id="c" aria-label="Arena de combate"></canvas>
+
+<!-- combate -->
+<div id="hud" hidden>
+  <svg id="mira" viewBox="0 0 24 18" aria-hidden="true"><path d="M3 3h18l-9 12z"/></svg>
+  <div id="rival" class="placa"></div>
+  <div id="mandos">
+    <button id="b-auto" type="button" aria-pressed="false">Auto</button>
+    <button id="b-vel" type="button" aria-label="Velocidad">x1</button>
+    <button id="b-pausa" type="button" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+  </div>
+  <div id="zona"></div>
+  <div id="mio" class="placa"></div>
+  <div id="palanca"><i></i></div>
+  <div id="combo" hidden><b></b> golpes</div>
+  <div id="botones">
+    <div id="ataques"></div>
+    <button id="b-esq" type="button" aria-label="Esquivar"><svg viewBox="0 0 24 24"><path d="M13 4l7 8-7 8M5 4l7 8-7 8"/></svg></button>
+    <button id="b-ata" type="button" aria-label="Atacar"><svg viewBox="0 0 24 24"><path d="M12 2l2.300 6.300L20 4.500l-3.200 6L22 12l-5.200 1.500 3.200 6-5.700-3.800L12 22l-2.300-6.300L4 19.500l3.200-6L2 12l5.200-1.500-3.200-6 5.700 3.800z"/></svg></button>
+  </div>
+  <div id="guia" hidden><p class="g1">Arrastra para moverte</p><p class="g2">Mantén para pegar</p><p class="g3">Esquiva justo a tiempo</p></div>
+  <div id="numeros" aria-hidden="true"></div>
+  <div id="rotulo" aria-live="polite"></div>
+  <div id="anillo" hidden><s></s><u></u><span></span></div>
+  <div id="corte"><div class="tira"><img alt=""></div><i></i><b></b></div>
+</div>
+
+<!-- pantallas -->
+<section id="p-carga" class="pan ve">
+  <h1 class="logo">Cata<br>clismo</h1>
+  <div class="barra"><u></u></div>
+  <p id="carga-t">Preparando la arena</p>
+  <button id="b-reintenta" class="btn" type="button" hidden>Reintentar</button>
+</section>
+
+<section id="p-inicio" class="pan">
+  <h1 class="logo">Cata<br>clismo</h1>
+  <button id="b-ajustes" class="redondo" type="button" aria-label="Ajustes"><svg viewBox="0 0 24 24"><path d="M10.3 2h3.4l.5 2.7 1.9.8 2.3-1.6 2.4 2.4-1.6 2.3.8 1.9 2.7.5v3.4l-2.7.5-.8 1.9 1.6 2.3-2.4 2.4-2.3-1.6-1.9.8-.5 2.7h-3.4l-.5-2.7-1.9-.8-2.3 1.6-2.4-2.4 1.6-2.3-.8-1.9L1.3 14v-3.4l2.7-.5.8-1.9-1.6-2.3 2.4-2.4 2.3 1.6 1.9-.8zM12 8.6a3.6 3.6 0 100 7.2 3.6 3.6 0 000-7.2z"/></svg></button>
+  <div class="panel">
+    <button id="b-equipo" type="button" aria-label="Cambiar equipo"><span id="mi-trio"></span><em>Cambiar</em></button>
+    <div class="fila"><button id="b-duelo" class="btn grande" type="button">Combatir</button>
+      <div class="seg" role="group" aria-label="Tamaño del combate"><button type="button" data-n="1">1 vs 1</button><button type="button" data-n="3">3 vs 3</button></div></div>
+    <div class="fila"><button id="b-racha" class="btn" type="button">Racha<small id="r-racha"></small></button><button id="b-cpu" class="btn claro" type="button">Solo mirar<small>CPU contra CPU</small></button></div>
+    <button id="b-instala" class="enlace" type="button" hidden>Instalar en el móvil</button>
+  </div>
+</section>
+
+<section id="p-equipo" class="pan">
+  <header><div id="ranuras"></div><button id="b-azar" class="btn mini" type="button">Al azar</button></header>
+  <div class="filtros"><input id="busca" type="search" placeholder="Busca por nombre o número" autocomplete="off" enterkeyhint="search" aria-label="Buscar Pokémon"><div id="f-tipos" class="tira-f"></div></div>
+  <div id="rejilla"></div>
+  <footer><button id="b-listo" class="btn grande" type="button">Listo</button></footer>
+</section>
+
+<section id="p-vs" class="pan">
+  <div class="lado l1"><img alt=""><b></b></div><div class="lado l0"><img alt=""><b></b></div><strong>VS</strong><div class="barra"><u></u></div>
+</section>
+
+<section id="p-fin" class="pan">
+  <div class="panel"><h2 id="fin-t"></h2><div id="fin-r"></div><dl id="fin-d"></dl><button id="b-otra" class="btn grande" type="button">Otra vez</button><div class="fila"><button id="b-eq2" class="btn" type="button">Cambiar equipo</button><button id="b-casa" class="btn claro" type="button">Inicio</button></div></div>
+</section>
+
+<dialog id="d-pausa"><h2>Pausa</h2><button class="btn grande" type="button" data-a="sigue">Seguir</button><button class="btn" type="button" data-a="ajustes">Ajustes</button><button class="btn claro" type="button" data-a="sale">Salir del combate</button></dialog>
+<dialog id="d-ajustes"><h2>Ajustes</h2><div id="aj"></div><div class="fila"><button id="b-exporta" class="btn mini" type="button">Exportar partida</button><button id="b-importa" class="btn mini" type="button">Importar</button></div><input id="f-importa" type="file" accept="application/json,.json" hidden><p class="nota">Tu progreso se guarda en este dispositivo.</p><button class="btn grande" type="button" data-a="cierra">Hecho</button></dialog>
+<div id="aviso" role="status"></div>
+<script type="module" src="js/principal.js"></script>
+</body>
+</html>
